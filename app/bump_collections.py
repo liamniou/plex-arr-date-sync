@@ -60,6 +60,7 @@ def save_state(state: dict) -> None:
     directory = os.path.dirname(STATE_FILE) or "."
     os.makedirs(directory, exist_ok=True)
     fd, tmp = tempfile.mkstemp(dir=directory, prefix=".collection-bump-")
+    os.fchmod(fd, 0o644)  # mkstemp creates 0600 files; keep the state readable on the host
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         json.dump(state, f)
     os.replace(tmp, STATE_FILE)
